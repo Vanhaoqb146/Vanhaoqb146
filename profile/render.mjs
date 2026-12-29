@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +125,7 @@ async function main() {
 
   const modes = ['light', 'dark'];
   const writes = [];
+  const hashes = {};
 
   for (const mode of modes) {
     const palette = getPalette(config, mode);
@@ -149,13 +151,17 @@ async function main() {
 
     for (const [name, promise] of cardJobs) {
       writes.push(
-        promise.then((svg) => fs.writeFile(path.join(CARDS_DIR, `${name}-${mode}.svg`), svg, 'utf8'))
+        promise.then(async (svg) => {
+          const filename = `${name}-${mode}.svg`;
+          hashes[filename] = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8);
+          await fs.writeFile(path.join(CARDS_DIR, filename), svg, 'utf8');
+        })
       );
     }
   }
 
   await Promise.all(writes);
-  const readme = generateReadme(config);
+  const readme = generateReadme(config, hashes);
   await fs.writeFile(path.join(ROOT_DIR, 'README.md'), readme, 'utf8');
 
   console.log(
