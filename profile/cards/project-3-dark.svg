@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="220" viewBox="0 0 630 220" role="img" aria-label="Project Card Helmet_school">
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="248" viewBox="0 0 630 248" role="img" aria-label="Project Card Helmet_school">
   <style>
     
     @font-face {
@@ -43,42 +43,39 @@
       }
     }
   </style>
-  <rect x="0.5" y="0.5" width="629" height="219" rx="14" fill="#0B111B" stroke="#1E2D42" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="629" height="247" rx="14" fill="#0B111B" stroke="#1E2D42" stroke-width="1"/>
   
     <g class="pj-body">
-      <rect x="28" y="26" width="12" height="12" rx="2.5" fill="#38BDF8"/>
-      <text x="48" y="37" font-size="18" font-weight="700" fill="#F0F6FC">Helmet_school</text>
-      <g transform="translate(464, 24)">
-           <rect x="0" y="0" width="66" height="24" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
-           <text x="33" y="15.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38BDF8">★ 1</text>
-         </g>
-      <rect class="pj-sq" style="animation-delay:0.43s" x="546" y="22" width="13" height="13" rx="2.5" fill="#0C3859"/>
-      <rect class="pj-sq" style="animation-delay:0.51s" x="564" y="22" width="13" height="13" rx="2.5" fill="#0369A1"/>
-      <rect class="pj-sq" style="animation-delay:0.59s" x="582" y="22" width="13" height="13" rx="2.5" fill="#0EA5E9"/>
-      <rect class="pj-sq" style="animation-delay:0.51s" x="546" y="40" width="13" height="13" rx="2.5" fill="#0369A1"/>
-      <rect class="pj-sq" style="animation-delay:0.59s" x="564" y="40" width="13" height="13" rx="2.5" fill="#0EA5E9"/>
-      <rect class="pj-sq" style="animation-delay:0.67s" x="582" y="40" width="13" height="13" rx="2.5" fill="#38BDF8"/>
-      <text x="28" y="86" font-size="13.5" fill="#8B9EB7">AI Camera nhận diện mũ bảo hiểm &amp; giám sát nề nếp</text>
-      <text x="28" y="108" font-size="13.5" fill="#8B9EB7">cổng trường thời gian thực.</text>
-      <line x1="28" y1="142" x2="602" y2="142" stroke="#1E2D42" stroke-width="1"/>
-      <circle cx="512" cy="180" r="6" fill="#3572A5"/>
-      <text x="526" y="184.5" font-size="12.5" font-weight="700" fill="#F0F6FC">Python</text>
+      <rect x="28" y="28" width="14" height="14" rx="3" fill="#38BDF8"/>
+      <text x="50" y="42" font-size="22" font-weight="700" fill="#F0F6FC">Helmet_school</text>
       
-      <g transform="translate(28, 168)">
-        <rect x="0" y="0" width="95.8" height="24" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
-        <text x="47.9" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#8B9EB7">#ai-camera</text>
+      <rect class="pj-sq" style="animation-delay:0.43s" x="544" y="22" width="14" height="14" rx="2.5" fill="#0C3859"/>
+      <rect class="pj-sq" style="animation-delay:0.51s" x="563" y="22" width="14" height="14" rx="2.5" fill="#0369A1"/>
+      <rect class="pj-sq" style="animation-delay:0.59s" x="582" y="22" width="14" height="14" rx="2.5" fill="#0EA5E9"/>
+      <rect class="pj-sq" style="animation-delay:0.51s" x="544" y="41" width="14" height="14" rx="2.5" fill="#0369A1"/>
+      <rect class="pj-sq" style="animation-delay:0.59s" x="563" y="41" width="14" height="14" rx="2.5" fill="#0EA5E9"/>
+      <rect class="pj-sq" style="animation-delay:0.67s" x="582" y="41" width="14" height="14" rx="2.5" fill="#38BDF8"/>
+      <text x="28" y="96" font-size="17" fill="#8B9EB7">AI Camera nhận diện mũ bảo hiểm &amp; giám sát</text>
+      <text x="28" y="122" font-size="17" fill="#8B9EB7">nề nếp cổng trường thời gian thực.</text>
+      <line x1="28" y1="162" x2="602" y2="162" stroke="#1E2D42" stroke-width="1"/>
+      <circle cx="531" cy="203" r="6.5" fill="#3572A5"/>
+      <text x="602" y="208" text-anchor="end" font-size="15.5" font-weight="700" fill="#F0F6FC">Python</text>
+      
+      <g transform="translate(28, 188)">
+        <rect x="0" y="0" width="111" height="30" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
+        <text x="55.5" y="19.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8B9EB7">#ai-camera</text>
       </g>
     
       
-      <g transform="translate(131.8, 168)">
-        <rect x="0" y="0" width="66" height="24" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
-        <text x="33" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#8B9EB7">#yolo</text>
+      <g transform="translate(149, 188)">
+        <rect x="0" y="0" width="76" height="30" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
+        <text x="38" y="19.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8B9EB7">#yolo</text>
       </g>
     
       
-      <g transform="translate(205.8, 168)">
-        <rect x="0" y="0" width="71.19999999999999" height="24" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
-        <text x="35.599999999999994" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#8B9EB7">#vision</text>
+      <g transform="translate(235, 188)">
+        <rect x="0" y="0" width="83" height="30" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
+        <text x="41.5" y="19.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8B9EB7">#vision</text>
       </g>
     
     </g>

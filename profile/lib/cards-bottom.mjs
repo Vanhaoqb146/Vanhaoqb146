@@ -3,11 +3,11 @@ import { getIconSvgMarkup } from './icons.mjs';
 
 export async function renderProjectsHeadingCard({ palette }) {
   const width = 1280;
-  const height = 74;
+  const height = 80;
   const sqs = [0, 1, 2, 3, 4]
     .map(
       (i) =>
-        `<rect class="hd-sq" style="animation-delay:${(i * 0.12).toFixed(2)}s" x="${1140 + i * 20}" y="29" width="14" height="14" rx="3" fill="${palette.squares[i]}"/>`
+        `<rect class="hd-sq" style="animation-delay:${(i * 0.12).toFixed(2)}s" x="${1136 + i * 22}" y="31" width="16" height="16" rx="3" fill="${palette.squares[i]}"/>`
     )
     .join('');
 
@@ -23,10 +23,10 @@ export async function renderProjectsHeadingCard({ palette }) {
   `;
 
   const body = `
-    <g transform="translate(32, 29)">
-      <rect x="0" y="1" width="14" height="14" rx="3" fill="${palette.accent}"/>
-      <text x="24" y="13" font-size="15.5" font-weight="700" fill="${palette.text}">featured.projects</text>
-      <text x="220" y="13" font-size="12.5" fill="${palette.textSecondary}">Dự án thực chiến · Click từng thẻ để mở Repository</text>
+    <g transform="translate(32, 30)">
+      <rect x="0" y="2" width="15" height="15" rx="3" fill="${palette.accent}"/>
+      <text x="26" y="16" font-size="19" font-weight="700" fill="${palette.text}">featured.projects</text>
+      <text x="260" y="16" font-size="15" fill="${palette.textSecondary}">Dự án thực chiến · Click từng thẻ để mở Repository</text>
     </g>
     ${sqs}
   `;
@@ -44,45 +44,46 @@ export async function renderProjectsHeadingCard({ palette }) {
 
 export async function renderProjectCard({ project, repoDetail, index, palette }) {
   const width = 630;
-  const height = 220;
+  const height = 248;
   const stars = repoDetail?.stars ?? null;
   const langName = repoDetail?.language || project.language;
   const langColor = repoDetail?.languageColor || project.languageColor || palette.accent;
-  const descLines = wrapLines(project.description, 52).slice(0, 2);
+  const descLines = wrapLines(project.description, 44).slice(0, 2);
 
-  // Corner 3x3 square cluster animation
   const cornerSquares = [];
   for (let r = 0; r < 2; r += 1) {
     for (let c = 0; c < 3; c += 1) {
       const delay = (0.15 + index * 0.14 + (r + c) * 0.08).toFixed(2);
       const shade = palette.squares[Math.min(4, 1 + r + c)];
       cornerSquares.push(
-        `<rect class="pj-sq" style="animation-delay:${delay}s" x="${546 + c * 18}" y="${22 + r * 18}" width="13" height="13" rx="2.5" fill="${shade}"/>`
+        `<rect class="pj-sq" style="animation-delay:${delay}s" x="${544 + c * 19}" y="${22 + r * 19}" width="14" height="14" rx="2.5" fill="${shade}"/>`
       );
     }
   }
 
-  // Tags
   let tagX = 28;
   const tagsMarkup = (project.tags || []).slice(0, 3).map((tag) => {
-    const w = Math.max(66, tag.length * 8.2 + 22);
+    const w = Math.max(76, Math.round(tag.length * 9.2 + 28));
     const out = `
-      <g transform="translate(${tagX}, 168)">
-        <rect x="0" y="0" width="${w}" height="24" rx="6" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
-        <text x="${w / 2}" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="${palette.textSecondary}">#${escXml(tag)}</text>
+      <g transform="translate(${tagX}, 188)">
+        <rect x="0" y="0" width="${w}" height="30" rx="6" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
+        <text x="${w / 2}" y="19.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="${palette.textSecondary}">#${escXml(tag)}</text>
       </g>
     `;
-    tagX += w + 8;
+    tagX += w + 10;
     return out;
   });
 
   const starBadge =
     stars !== null
-      ? `<g transform="translate(464, 24)">
-           <rect x="0" y="0" width="66" height="24" rx="6" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
-           <text x="33" y="15.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="${palette.accent}">★ ${stars}</text>
+      ? `<g transform="translate(454, 24)">
+           <rect x="0" y="0" width="76" height="28" rx="6" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
+           <text x="38" y="19" text-anchor="middle" font-size="14.5" font-weight="700" fill="${palette.accent}">★ ${stars}</text>
          </g>`
       : '';
+
+  const langTextWidth = langName.length * 9.5;
+  const dotX = Math.round(602 - langTextWidth - 14);
 
   const extraCss = `
     @keyframes pjSqIn {
@@ -99,15 +100,15 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
 
   const body = `
     <g class="pj-body">
-      <rect x="28" y="26" width="12" height="12" rx="2.5" fill="${palette.accent}"/>
-      <text x="48" y="37" font-size="18" font-weight="700" fill="${palette.text}">${escXml(project.name)}</text>
+      <rect x="28" y="28" width="14" height="14" rx="3" fill="${palette.accent}"/>
+      <text x="50" y="42" font-size="22" font-weight="700" fill="${palette.text}">${escXml(project.name)}</text>
       ${starBadge}
       ${cornerSquares.join('\n      ')}
-      <text x="28" y="86" font-size="13.5" fill="${palette.textSecondary}">${escXml(descLines[0] || '')}</text>
-      ${descLines[1] ? `<text x="28" y="108" font-size="13.5" fill="${palette.textSecondary}">${escXml(descLines[1])}</text>` : ''}
-      <line x1="28" y1="142" x2="602" y2="142" stroke="${palette.border}" stroke-width="1"/>
-      <circle cx="512" cy="180" r="6" fill="${langColor}"/>
-      <text x="526" y="184.5" font-size="12.5" font-weight="700" fill="${palette.text}">${escXml(langName)}</text>
+      <text x="28" y="96" font-size="17" fill="${palette.textSecondary}">${escXml(descLines[0] || '')}</text>
+      ${descLines[1] ? `<text x="28" y="122" font-size="17" fill="${palette.textSecondary}">${escXml(descLines[1])}</text>` : ''}
+      <line x1="28" y1="162" x2="602" y2="162" stroke="${palette.border}" stroke-width="1"/>
+      <circle cx="${dotX}" cy="203" r="6.5" fill="${langColor}"/>
+      <text x="602" y="208" text-anchor="end" font-size="15.5" font-weight="700" fill="${palette.text}">${escXml(langName)}</text>
       ${tagsMarkup.join('\n      ')}
     </g>
   `;
@@ -126,14 +127,14 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
 }
 
 export async function renderLinkCard({ link, index, palette }) {
-  const width = 300;
-  const height = 114;
-  const iconMarkup = getIconSvgMarkup(link.slug, 28, palette.accent, 24, 30);
+  const width = 308;
+  const height = 132;
+  const iconMarkup = getIconSvgMarkup(link.slug, 30, palette.accent, 25, 31);
 
   const squares = [0, 1, 2]
     .map((s) => {
       const delay = (0.2 + index * 0.14 + s * 0.1).toFixed(2);
-      return `<rect class="lk-sq" style="animation-delay:${delay}s" x="${232 + s * 16}" y="22" width="11" height="11" rx="2" fill="${palette.squares[s + 2]}"/>`;
+      return `<rect class="lk-sq" style="animation-delay:${delay}s" x="${242 + s * 16}" y="16" width="11" height="11" rx="2" fill="${palette.squares[s + 2]}"/>`;
     })
     .join('');
 
@@ -151,12 +152,12 @@ export async function renderLinkCard({ link, index, palette }) {
   `;
 
   const body = `
-    <rect x="14" y="18" width="48" height="48" rx="10" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
+    <rect x="14" y="18" width="52" height="56" rx="10" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
     ${iconMarkup}
     ${squares}
-    <text x="76" y="42" font-size="16" font-weight="700" fill="${palette.text}">${escXml(link.label)}</text>
-    <text x="76" y="64" font-size="12" fill="${palette.accent}">${escXml(link.sublabel)}</text>
-    <text x="276" y="96" text-anchor="end" font-size="11" fill="${palette.textSecondary}">open →</text>
+    <text x="78" y="54" font-size="19" font-weight="700" fill="${palette.text}">${escXml(link.label)}</text>
+    <text x="78" y="80" font-size="14" fill="${palette.accent}">${escXml(link.sublabel)}</text>
+    <text x="288" y="114" text-anchor="end" font-size="13.5" fill="${palette.textSecondary}">open →</text>
   `;
 
   return wrapCardSvg({
@@ -172,10 +173,10 @@ export async function renderLinkCard({ link, index, palette }) {
 
 export async function renderFooterCard({ config, palette }) {
   const width = 1280;
-  const height = 118;
+  const height = 128;
   const totalSquares = 37;
   const barX = 34;
-  const barY = 52;
+  const barY = 56;
   const sqW = 24;
   const sqGap = 9;
 
@@ -185,16 +186,16 @@ export async function renderFooterCard({ config, palette }) {
     const delay = (0.15 + i * 0.05).toFixed(2);
     const shade = palette.squares[Math.min(4, 1 + Math.floor((i / totalSquares) * 4))];
     progressSquares.push(
-      `<rect x="${x}" y="${barY}" width="${sqW}" height="14" rx="3" fill="${palette.squares[0]}" opacity="0.45"/>` +
-        `<rect class="ft-sq" style="animation-delay:${delay}s" x="${x}" y="${barY}" width="${sqW}" height="14" rx="3" fill="${shade}"/>`
+      `<rect x="${x}" y="${barY}" width="${sqW}" height="16" rx="3" fill="${palette.squares[0]}" opacity="0.45"/>` +
+        `<rect class="ft-sq" style="animation-delay:${delay}s" x="${x}" y="${barY}" width="${sqW}" height="16" rx="3" fill="${shade}"/>`
     );
   }
 
   const extraCss = `
     @keyframes ftBar {
-      0% { opacity: 0; transform: scale(0.6); }
-      6%, 88% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0; transform: scale(0.6); }
+      0%, 74% { opacity: 1; transform: scale(1); }
+      78%, 82% { opacity: 0; transform: scale(0.6); }
+      89%, 100% { opacity: 1; transform: scale(1); }
     }
     .ft-sq {
       transform-box: fill-box;
@@ -202,9 +203,9 @@ export async function renderFooterCard({ config, palette }) {
       animation: ftBar 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes ftDone {
-      0%, 16% { opacity: 0; }
-      24%, 88% { opacity: 1; }
-      95%, 100% { opacity: 0; }
+      0%, 74% { opacity: 1; }
+      78%, 88% { opacity: 0; }
+      94%, 100% { opacity: 1; }
     }
     .ft-done {
       animation: ftDone 12s ease-out infinite both;
@@ -212,13 +213,13 @@ export async function renderFooterCard({ config, palette }) {
   `;
 
   const body = `
-    <text x="34" y="34" font-size="14" font-weight="700" fill="${palette.text}">$ git push origin main</text>
-    <text x="1246" y="34" text-anchor="end" font-size="12" fill="${palette.textSecondary}">vanhaoqb146@gmail.com</text>
+    <text x="34" y="36" font-size="18" font-weight="700" fill="${palette.text}">$ git push origin main</text>
+    <text x="1246" y="36" text-anchor="end" font-size="15" fill="${palette.textSecondary}">vanhaoqb146@gmail.com</text>
     ${progressSquares.join('\n    ')}
     <g class="ft-done">
-      <rect x="34" y="82" width="10" height="10" rx="2" fill="${palette.accent}"/>
-      <text x="52" y="91.5" font-size="13" font-weight="700" fill="${palette.accent}">Everything up-to-date</text>
-      <text x="1246" y="91.5" text-anchor="end" font-size="12" fill="${palette.textSecondary}">${escXml(config.displayName)} · Built from contribution squares</text>
+      <rect x="34" y="88" width="12" height="12" rx="2.5" fill="${palette.accent}"/>
+      <text x="54" y="99" font-size="16.5" font-weight="700" fill="${palette.accent}">Everything up-to-date</text>
+      <text x="1246" y="99" text-anchor="end" font-size="14.5" fill="${palette.textSecondary}">${escXml(config.displayName)} · Built from contribution squares</text>
     </g>
   `;
 

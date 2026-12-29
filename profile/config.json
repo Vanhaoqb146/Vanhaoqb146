@@ -5,6 +5,7 @@
   "role": "Kỹ sư CNTT · AI Camera & Mentor Vibe Coding 1:1",
   "location": "Nha Trang, Vietnam",
   "tagline": "Biến phức tạp thành giản đơn — Biến ý tưởng thành sản phẩm.",
+  "forceTheme": "dark",
   "theme": {
     "accentName": "cyan-blue",
     "light": {
