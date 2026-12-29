@@ -48,7 +48,10 @@
     <g class="pj-body">
       <rect x="28" y="28" width="14" height="14" rx="3" fill="#0284C7"/>
       <text x="50" y="42" font-size="22" font-weight="700" fill="#0B192C">DiskTreeCleaner</text>
-      
+      <g transform="translate(454, 24)">
+           <rect x="0" y="0" width="76" height="28" rx="6" fill="#E8F1FA" stroke="#CBDCEB" stroke-width="1"/>
+           <text x="38" y="19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0284C7">★ 7</text>
+         </g>
       <rect class="pj-sq" style="animation-delay:0.15s" x="544" y="22" width="14" height="14" rx="2.5" fill="#BBE0F7"/>
       <rect class="pj-sq" style="animation-delay:0.23s" x="563" y="22" width="14" height="14" rx="2.5" fill="#67C2F5"/>
       <rect class="pj-sq" style="animation-delay:0.31s" x="582" y="22" width="14" height="14" rx="2.5" fill="#0EA5E9"/>
