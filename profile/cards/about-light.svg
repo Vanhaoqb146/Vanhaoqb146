@@ -23,31 +23,33 @@
     }
     
     @keyframes branchDraw {
-      0%, 74% { stroke-dashoffset: 0; }
-      80%, 84% { stroke-dashoffset: 186; }
-      93%, 100% { stroke-dashoffset: 0; }
+      0% { stroke-dashoffset: 186; }
+      18%, 84% { stroke-dashoffset: 0; }
+      93%, 100% { stroke-dashoffset: 186; }
     }
     .branch-line {
       stroke-dasharray: 186;
-      stroke-dashoffset: 0;
-      animation: branchDraw 12s ease-in-out infinite both;
+      stroke-dashoffset: 186;
+      animation: branchDraw 11s ease-in-out infinite both;
     }
     @keyframes rowIn {
-      0%, 74% { opacity: 1; transform: translateX(0); }
-      80%, 84% { opacity: 0; transform: translateX(-8px); }
-      91%, 100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0; transform: translateX(-10px); }
+      12%, 84% { opacity: 1; transform: translateX(0); }
+      92%, 100% { opacity: 0; transform: translateX(-10px); }
     }
     .commit-row {
-      animation: rowIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: rowIn 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>

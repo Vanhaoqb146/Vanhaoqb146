@@ -23,9 +23,9 @@
     }
     
     @keyframes lkPop {
-      0% { opacity: 0.25; transform: scale(0.7); }
-      12%, 86% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0.25; transform: scale(0.7); }
+      0% { opacity: 0.2; transform: scale(0.6); }
+      12%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.2; transform: scale(0.6); }
     }
     .lk-sq {
       transform-box: fill-box;
@@ -37,9 +37,11 @@
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>

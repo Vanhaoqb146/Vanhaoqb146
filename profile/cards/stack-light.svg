@@ -23,23 +23,25 @@
     }
     
     @keyframes tileFlip {
-      0%, 74% { opacity: 1; transform: scaleY(1); }
-      79%, 83% { opacity: 0; transform: scaleY(0.2); }
-      90%, 100% { opacity: 1; transform: scaleY(1); }
+      0% { opacity: 0.1; transform: scaleY(0.15); }
+      12%, 84% { opacity: 1; transform: scaleY(1); }
+      92%, 100% { opacity: 0.1; transform: scaleY(0.15); }
     }
     .stack-tile {
       transform-box: fill-box;
       transform-origin: center;
-      animation: tileFlip 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: tileFlip 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>

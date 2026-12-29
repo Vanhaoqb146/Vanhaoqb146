@@ -23,31 +23,33 @@
     }
     
     @keyframes calIn {
-      0%, 74% { opacity: 1; }
-      79%, 83% { opacity: 0.15; }
-      89%, 100% { opacity: 1; }
+      0% { opacity: 0.15; }
+      10%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0.15; }
     }
     .cal-sq {
-      animation: calIn 12s ease-out infinite both;
+      animation: calIn 11s ease-out infinite both;
     }
     @keyframes streakGlow {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      79%, 85% { opacity: 0; transform: scale(0.75); }
-      92%, 100% { opacity: 1; transform: scale(1); }
+      0%, 6% { opacity: 0; transform: scale(0.65); }
+      16%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.65); }
     }
     .streak-lit {
       transform-box: fill-box;
       transform-origin: center;
-      animation: streakGlow 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: streakGlow 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>
@@ -427,7 +429,7 @@
       <rect class="cal-sq" style="animation-delay:0.82s" x="1050.6" y="195.6" width="15" height="15" rx="2.5" fill="#E2ECF5"/>
       <rect class="cal-sq" style="animation-delay:0.83s" x="1071.2" y="72.0" width="15" height="15" rx="2.5" fill="#E2ECF5"/>
       <rect class="cal-sq" style="animation-delay:0.83s" x="1071.2" y="92.6" width="15" height="15" rx="2.5" fill="#BBE0F7"/>
-      <rect class="cal-sq" style="animation-delay:0.83s" x="1071.2" y="113.2" width="15" height="15" rx="2.5" fill="#0EA5E9"/>
+      <rect class="cal-sq" style="animation-delay:0.83s" x="1071.2" y="113.2" width="15" height="15" rx="2.5" fill="#0369A1"/>
     </g>
     <g transform="translate(34, 72)">
       <text x="0" y="16" font-size="14" fill="#4B6584">Mon</text>
@@ -449,7 +451,7 @@
         <rect x="0" y="0" width="388" height="98" rx="10" fill="#E8F1FA" stroke="#CBDCEB" stroke-width="1"/>
         <rect x="18" y="16" width="11" height="11" rx="2.5" fill="#0EA5E9"/>
         <text x="38" y="26.5" font-size="13.5" font-weight="700" fill="#4B6584">TOTAL CONTRIBUTIONS</text>
-        <text x="18" y="61" font-size="30" font-weight="700" fill="#0B192C">48</text>
+        <text x="18" y="61" font-size="30" font-weight="700" fill="#0B192C">49</text>
         <text x="18" y="84" font-size="13.5" fill="#4B6584">2025-12-28 → 2026-12-29</text>
       </g>
     

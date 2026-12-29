@@ -23,29 +23,31 @@
     }
     
     @keyframes dropBlock {
-      0%, 74% { opacity: 1; transform: translateY(0); }
-      79%, 83% { opacity: 0; transform: translateY(-16px); }
-      90%, 100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(-20px); }
+      12%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(-20px); }
     }
     .st-blk {
-      animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: dropBlock 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes fadeNum {
-      0%, 74% { opacity: 1; }
-      79%, 83% { opacity: 0; }
-      90%, 100% { opacity: 1; }
+      0% { opacity: 0; }
+      14%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0; }
     }
     .st-val {
-      animation: fadeNum 12s ease-out infinite both;
+      animation: fadeNum 11s ease-out infinite both;
     }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>
@@ -79,7 +81,7 @@
     <rect class="st-blk" style="animation-delay:0.59s" x="56" y="137" width="74" height="15" rx="3" fill="#38BDF8"/>
     <rect class="st-blk" style="animation-delay:0.65s" x="56" y="118" width="74" height="15" rx="3" fill="#38BDF8"/>
     
-      <text class="st-val" style="animation-delay:0.80s" x="93" y="106" text-anchor="middle" font-size="21" font-weight="700" fill="#F0F6FC">39</text>
+      <text class="st-val" style="animation-delay:0.80s" x="93" y="106" text-anchor="middle" font-size="21" font-weight="700" fill="#F0F6FC">40</text>
       <text x="93" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#8B9EB7">Commits</text>
     
     <rect x="166" y="289" width="74" height="15" rx="3" fill="#141E2E" opacity="0.28"/>
@@ -148,9 +150,8 @@
     <rect class="st-blk" style="animation-delay:0.80s" x="496" y="232" width="74" height="15" rx="3" fill="#0369A1"/>
     <rect class="st-blk" style="animation-delay:0.85s" x="496" y="213" width="74" height="15" rx="3" fill="#0369A1"/>
     <rect class="st-blk" style="animation-delay:0.91s" x="496" y="194" width="74" height="15" rx="3" fill="#0EA5E9"/>
-    <rect class="st-blk" style="animation-delay:0.96s" x="496" y="175" width="74" height="15" rx="3" fill="#0EA5E9"/>
     
-      <text class="st-val" style="animation-delay:1.11s" x="533" y="163" text-anchor="middle" font-size="21" font-weight="700" fill="#F0F6FC">10</text>
+      <text class="st-val" style="animation-delay:1.06s" x="533" y="182" text-anchor="middle" font-size="21" font-weight="700" fill="#F0F6FC">10</text>
       <text x="533" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#8B9EB7">Repos</text>
     
   
