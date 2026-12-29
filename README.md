@@ -7,11 +7,11 @@
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stack-dark.svg?v=57c2b517" width="100%" alt="Võ Văn Hào · Lép Code AI — Tech Stack" />
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=56138805" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
-  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/languages-dark.svg?v=a30169ee" width="49%" alt="Võ Văn Hào · Lép Code AI — Top Languages" />
+  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=481a06a2" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
+  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/languages-dark.svg?v=008389a8" width="49%" alt="Võ Văn Hào · Lép Code AI — Top Languages" />
 </p>
 
-<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=3d356668" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
+<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=f8684a6c" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
 
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/projects-heading-dark.svg?v=8bbe4a05" width="100%" alt="Dự án tiêu biểu" />
 
@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/Vanhaoqb146/Helmet_school"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-3-dark.svg?v=b3da1c4c" width="49%" alt="Dự án Helmet_school" /></a>
-  <a href="https://github.com/Vanhaoqb146/CanhBaoXeRaVaoXuong"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=19df2516" width="49%" alt="Dự án CanhBaoXeRaVaoXuong" /></a>
+  <a href="https://github.com/Vanhaoqb146/CanhBaoXeRaVaoXuong"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=880d6ecb" width="49%" alt="Dự án CanhBaoXeRaVaoXuong" /></a>
 </p>
 
 <p align="center">
