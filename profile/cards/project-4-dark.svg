@@ -48,7 +48,10 @@
     <g class="pj-body">
       <rect x="28" y="26" width="12" height="12" rx="2.5" fill="#38BDF8"/>
       <text x="48" y="37" font-size="18" font-weight="700" fill="#F0F6FC">CanhBaoXeRaVaoXuong</text>
-      
+      <g transform="translate(464, 24)">
+           <rect x="0" y="0" width="66" height="24" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
+           <text x="33" y="15.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38BDF8">★ 0</text>
+         </g>
       <rect class="pj-sq" style="animation-delay:0.57s" x="546" y="22" width="13" height="13" rx="2.5" fill="#0C3859"/>
       <rect class="pj-sq" style="animation-delay:0.65s" x="564" y="22" width="13" height="13" rx="2.5" fill="#0369A1"/>
       <rect class="pj-sq" style="animation-delay:0.73s" x="582" y="22" width="13" height="13" rx="2.5" fill="#0EA5E9"/>
