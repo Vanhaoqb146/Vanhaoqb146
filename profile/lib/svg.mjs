@@ -63,9 +63,11 @@ export async function wrapCardSvg({ width, height, title, palette, extraCss = ''
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
+      }
+      *:not(.nm-sweep) {
+        opacity: 1 !important;
       }
     }
   </style>

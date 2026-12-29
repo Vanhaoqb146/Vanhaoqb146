@@ -61,20 +61,20 @@ export async function renderStatsCard({ data, palette }) {
 
   const extraCss = `
     @keyframes dropBlock {
-      0%, 74% { opacity: 1; transform: translateY(0); }
-      79%, 83% { opacity: 0; transform: translateY(-16px); }
-      90%, 100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(-20px); }
+      12%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(-20px); }
     }
     .st-blk {
-      animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: dropBlock 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes fadeNum {
-      0%, 74% { opacity: 1; }
-      79%, 83% { opacity: 0; }
-      90%, 100% { opacity: 1; }
+      0% { opacity: 0; }
+      14%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0; }
     }
     .st-val {
-      animation: fadeNum 12s ease-out infinite both;
+      animation: fadeNum 11s ease-out infinite both;
     }
   `;
 
@@ -156,22 +156,22 @@ export async function renderLanguagesCard({ data, palette }) {
 
   const extraCss = `
     @keyframes langFill {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      79%, 83% { opacity: 0; transform: scale(0.4); }
-      89%, 100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale(0.35); }
+      10%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.35); }
     }
     .lg-sq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: langFill 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: langFill 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes lgFade {
-      0%, 74% { opacity: 1; transform: translateX(0); }
-      79%, 83% { opacity: 0; transform: translateX(8px); }
-      90%, 100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0; transform: translateX(10px); }
+      12%, 84% { opacity: 1; transform: translateX(0); }
+      92%, 100% { opacity: 0; transform: translateX(10px); }
     }
     .lg-row {
-      animation: lgFade 12s ease-out infinite both;
+      animation: lgFade 11s ease-out infinite both;
     }
   `;
 
@@ -285,22 +285,22 @@ export async function renderStreakCard({ data, palette }) {
 
   const extraCss = `
     @keyframes calIn {
-      0%, 74% { opacity: 1; }
-      79%, 83% { opacity: 0.15; }
-      89%, 100% { opacity: 1; }
+      0% { opacity: 0.15; }
+      10%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0.15; }
     }
     .cal-sq {
-      animation: calIn 12s ease-out infinite both;
+      animation: calIn 11s ease-out infinite both;
     }
     @keyframes streakGlow {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      79%, 85% { opacity: 0; transform: scale(0.75); }
-      92%, 100% { opacity: 1; transform: scale(1); }
+      0%, 6% { opacity: 0; transform: scale(0.65); }
+      16%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.65); }
     }
     .streak-lit {
       transform-box: fill-box;
       transform-origin: center;
-      animation: streakGlow 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: streakGlow 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   `;
 

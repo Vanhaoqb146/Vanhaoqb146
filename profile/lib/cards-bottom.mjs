@@ -87,14 +87,14 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
 
   const extraCss = `
     @keyframes pjSqIn {
-      0% { opacity: 0; transform: scale(0.5); }
-      10%, 88% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0; transform: scale(0.5); }
+      0% { opacity: 0.15; transform: scale(0.5); }
+      12%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.15; transform: scale(0.5); }
     }
     .pj-sq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: pjSqIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: pjSqIn 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   `;
 
@@ -140,9 +140,9 @@ export async function renderLinkCard({ link, index, palette }) {
 
   const extraCss = `
     @keyframes lkPop {
-      0% { opacity: 0.25; transform: scale(0.7); }
-      12%, 86% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0.25; transform: scale(0.7); }
+      0% { opacity: 0.2; transform: scale(0.6); }
+      12%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.2; transform: scale(0.6); }
     }
     .lk-sq {
       transform-box: fill-box;
@@ -193,22 +193,22 @@ export async function renderFooterCard({ config, palette }) {
 
   const extraCss = `
     @keyframes ftBar {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      78%, 82% { opacity: 0; transform: scale(0.6); }
-      89%, 100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale(0.55); }
+      8%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.55); }
     }
     .ft-sq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: ftBar 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: ftBar 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes ftDone {
-      0%, 74% { opacity: 1; }
-      78%, 88% { opacity: 0; }
-      94%, 100% { opacity: 1; }
+      0%, 16% { opacity: 0; }
+      24%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0; }
     }
     .ft-done {
-      animation: ftDone 12s ease-out infinite both;
+      animation: ftDone 11s ease-out infinite both;
     }
   `;
 

@@ -104,8 +104,8 @@ export async function renderHeaderCard({ config, palette, avatarGrid }) {
       const baseColor = palette.squares[randLevel];
 
       if (isLetter) {
-        const delay = (0.35 + c * 0.028).toFixed(2);
-        const sweepDelay = (1.9 + c * 0.022).toFixed(2);
+        const delay = (0.15 + c * 0.018).toFixed(2);
+        const sweepDelay = (1.15 + c * 0.015).toFixed(2);
         gridSquares.push(
           `<rect x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${baseColor}" opacity="0.35"/>` +
             `<rect class="nm-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${palette.accent}"/>` +
@@ -122,40 +122,40 @@ export async function renderHeaderCard({ config, palette, avatarGrid }) {
 
   const extraCss = `
     @keyframes avPop {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      79%, 83% { opacity: 0; transform: scale(0.5); }
-      90%, 100% { opacity: 1; transform: scale(1); }
+      0%, 2% { opacity: 0.12; transform: scale(0.55); }
+      14%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.12; transform: scale(0.55); }
     }
     .av-sq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: avPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: avPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes nmBgDim {
-      0%, 74% { opacity: 0.22; }
-      78%, 84% { opacity: 0.9; }
-      90%, 100% { opacity: 0.22; }
+      0%, 6% { opacity: 0.92; }
+      18%, 84% { opacity: 0.22; }
+      93%, 100% { opacity: 0.92; }
     }
     .nm-bg {
-      animation: nmBgDim 12s ease-in-out infinite both;
+      animation: nmBgDim 11s ease-in-out infinite both;
     }
     @keyframes nmLightUp {
-      0%, 74% { opacity: 1; transform: scale(1); }
-      78%, 83% { opacity: 0; transform: scale(0.6); }
-      90%, 100% { opacity: 1; transform: scale(1); }
+      0%, 4% { opacity: 0; transform: scale(0.55); }
+      16%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.55); }
     }
     .nm-lit {
       transform-box: fill-box;
       transform-origin: center;
-      animation: nmLightUp 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: nmLightUp 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     @keyframes nmSweepLight {
-      0%, 88% { opacity: 0; }
-      92% { opacity: 0.55; }
-      97%, 100% { opacity: 0; }
+      0%, 14% { opacity: 0; }
+      20% { opacity: 0.65; }
+      28%, 100% { opacity: 0; }
     }
     .nm-sweep {
-      animation: nmSweepLight 12s ease-in-out infinite both;
+      animation: nmSweepLight 11s ease-in-out infinite both;
     }
   `;
 
@@ -240,22 +240,22 @@ export async function renderAboutCard({ config, palette }) {
 
   const extraCss = `
     @keyframes branchDraw {
-      0%, 74% { stroke-dashoffset: 0; }
-      80%, 84% { stroke-dashoffset: ${lineLen}; }
-      93%, 100% { stroke-dashoffset: 0; }
+      0% { stroke-dashoffset: ${lineLen}; }
+      18%, 84% { stroke-dashoffset: 0; }
+      93%, 100% { stroke-dashoffset: ${lineLen}; }
     }
     .branch-line {
       stroke-dasharray: ${lineLen};
-      stroke-dashoffset: 0;
-      animation: branchDraw 12s ease-in-out infinite both;
+      stroke-dashoffset: ${lineLen};
+      animation: branchDraw 11s ease-in-out infinite both;
     }
     @keyframes rowIn {
-      0%, 74% { opacity: 1; transform: translateX(0); }
-      80%, 84% { opacity: 0; transform: translateX(-8px); }
-      91%, 100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0; transform: translateX(-10px); }
+      12%, 84% { opacity: 1; transform: translateX(0); }
+      92%, 100% { opacity: 0; transform: translateX(-10px); }
     }
     .commit-row {
-      animation: rowIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: rowIn 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   `;
 
@@ -321,14 +321,14 @@ export async function renderStackCard({ config, palette }) {
 
   const extraCss = `
     @keyframes tileFlip {
-      0%, 74% { opacity: 1; transform: scaleY(1); }
-      79%, 83% { opacity: 0; transform: scaleY(0.2); }
-      90%, 100% { opacity: 1; transform: scaleY(1); }
+      0% { opacity: 0.1; transform: scaleY(0.15); }
+      12%, 84% { opacity: 1; transform: scaleY(1); }
+      92%, 100% { opacity: 0.1; transform: scaleY(0.15); }
     }
     .stack-tile {
       transform-box: fill-box;
       transform-origin: center;
-      animation: tileFlip 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+      animation: tileFlip 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
   `;
 
