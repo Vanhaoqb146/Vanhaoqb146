@@ -9,12 +9,11 @@ on:
       - main
     paths:
       - "profile/**"
+      - "!profile/cards/**"
+      - "!profile/data/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/profile-cards.yml"
-    paths-ignore:
-      - "profile/cards/**"
-      - "profile/data/**"
 
 permissions:
   contents: write
