@@ -1,0 +1,152 @@
+{
+  "username": "Vanhaoqb146",
+  "headerName": "VAN HAO",
+  "displayName": "Võ Văn Hào · Lép Code AI",
+  "role": "Kỹ sư CNTT · AI Camera & Mentor Vibe Coding 1:1",
+  "location": "Nha Trang, Vietnam",
+  "tagline": "Biến phức tạp thành giản đơn — Biến ý tưởng thành sản phẩm.",
+  "theme": {
+    "accentName": "cyan-blue",
+    "light": {
+      "card": "#F2F7FC",
+      "cardInner": "#E8F1FA",
+      "border": "#CBDCEB",
+      "text": "#0B192C",
+      "textSecondary": "#4B6584",
+      "accent": "#0284C7",
+      "squares": ["#E2ECF5", "#BBE0F7", "#67C2F5", "#0EA5E9", "#0369A1"]
+    },
+    "dark": {
+      "card": "#0B111B",
+      "cardInner": "#101927",
+      "border": "#1E2D42",
+      "text": "#F0F6FC",
+      "textSecondary": "#8B9EB7",
+      "accent": "#38BDF8",
+      "squares": ["#141E2E", "#0C3859", "#0369A1", "#0EA5E9", "#38BDF8"]
+    }
+  },
+  "about": [
+    {
+      "message": "Building AI Camera & Vibe Coding 1:1 @ lepcodeai.com",
+      "date": "today",
+      "branch": "HEAD -> main"
+    },
+    {
+      "message": "Scaling real-time Vision (FireGuard, SmartSS) & Zalo Bot",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped DiskTree Cleaner Pro v2.0.0 & UAV_SMART",
+      "date": "2026"
+    },
+    {
+      "message": "Founded Lép Code AI (@lepcodeai) — Code Không Khó",
+      "date": "2025"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "C# / .NET", "slug": "dotnet" },
+    { "name": "OpenCV", "slug": "opencv" },
+    { "name": "PyTorch", "slug": "pytorch" },
+    { "name": "YOLOv8", "slug": "ultralytics" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Tailwind", "slug": "tailwindcss" },
+    { "name": "Supabase", "slug": "supabase" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" },
+    { "name": "Linux", "slug": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "DiskTreeCleaner",
+      "url": "https://github.com/Vanhaoqb146/DiskTreeCleaner",
+      "description": "Phần mềm phân tích & dọn dẹp ổ đĩa thông minh chuẩn Windows Fluent UI.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["fluent-ui", "windows", "cleaner"]
+    },
+    {
+      "name": "UAV_SMART",
+      "url": "https://github.com/Vanhaoqb146/UAV_SMART",
+      "description": "Hệ thống điều khiển, giám sát và phân tích dữ liệu UAV thông minh.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["uav", "typescript", "python"]
+    },
+    {
+      "name": "Helmet_school",
+      "url": "https://github.com/Vanhaoqb146/Helmet_school",
+      "description": "AI Camera nhận diện mũ bảo hiểm & giám sát nề nếp cổng trường thời gian thực.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["ai-camera", "yolo", "vision"]
+    },
+    {
+      "name": "CanhBaoXeRaVaoXuong",
+      "url": "https://github.com/Vanhaoqb146/CanhBaoXeRaVaoXuong",
+      "description": "Hệ thống thị giác máy tính cảnh báo xe ra vào nhà xưởng tức thời.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["opencv", "automation", "realtime"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "sublabel": "lepcodeai.com",
+      "url": "https://lepcodeai.com/",
+      "slug": "googlechrome"
+    },
+    {
+      "label": "Vibe Coding 1:1",
+      "sublabel": "lepcodeai.com/khoa-hoc",
+      "url": "https://lepcodeai.com/khoa-hoc",
+      "slug": "readthedocs"
+    },
+    {
+      "label": "TikTok",
+      "sublabel": "@lepcodeai",
+      "url": "https://www.tiktok.com/@lepcodeai",
+      "slug": "tiktok"
+    },
+    {
+      "label": "Zalo / Email",
+      "sublabel": "0327535164",
+      "url": "https://zalo.me/0327535164",
+      "slug": "zalo"
+    }
+  ],
+  "courses": [
+    {
+      "code": "01",
+      "title": "Vibe Coding Nền tảng",
+      "meta": "10 buổi 1-1 · 2–3 mini build + 1 app live",
+      "url": "https://lepcodeai.com/khoa-hoc?goi=nen-tang-10-buoi"
+    },
+    {
+      "code": "02",
+      "title": "AI Camera Thời gian thực",
+      "meta": "6–8 buổi · Vision + lọc báo giả + Zalo",
+      "url": "https://lepcodeai.com/khoa-hoc?goi=camera-ai"
+    },
+    {
+      "code": "03",
+      "title": "Mentor Vibe Coding 1-1",
+      "meta": "4–8 tuần · Đồ án, KHKT & tool nội bộ",
+      "url": "https://lepcodeai.com/khoa-hoc?goi=mentor-1-1"
+    },
+    {
+      "code": "04",
+      "title": "Đào tạo AI Doanh nghiệp",
+      "meta": "1–4 buổi In-house · Quy trình 30–60 ngày",
+      "url": "https://lepcodeai.com/khoa-hoc?goi=doanh-nghiep"
+    }
+  ]
+}
