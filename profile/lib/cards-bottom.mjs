@@ -61,9 +61,23 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
     }
   }
 
+  const langTextWidth = langName.length * 9.5;
+  const dotX = Math.round(602 - langTextWidth - 14);
+  const maxTagsRight = dotX - 18;
+
+  let titleFontSize = 22;
+  let titleText = project.name;
+  if (titleText.length > 36) {
+    titleFontSize = 16;
+    if (titleText.length > 39) titleText = titleText.slice(0, 38) + '…';
+  } else if (titleText.length > 28) {
+    titleFontSize = 17.5;
+  }
+
   let tagX = 28;
   const tagsMarkup = (project.tags || []).slice(0, 3).map((tag) => {
-    const w = Math.max(76, Math.round(tag.length * 9.2 + 28));
+    const w = Math.max(72, Math.round(tag.length * 9 + 26));
+    if (tagX + w > maxTagsRight) return '';
     const out = `
       <g transform="translate(${tagX}, 188)">
         <rect x="0" y="0" width="${w}" height="30" rx="6" fill="${palette.cardInner}" stroke="${palette.border}" stroke-width="1"/>
@@ -82,9 +96,6 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
          </g>`
       : '';
 
-  const langTextWidth = langName.length * 9.5;
-  const dotX = Math.round(602 - langTextWidth - 14);
-
   const extraCss = `
     @keyframes pjSqIn {
       0% { opacity: 0.15; transform: scale(0.5); }
@@ -101,7 +112,7 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
   const body = `
     <g class="pj-body">
       <rect x="28" y="28" width="14" height="14" rx="3" fill="${palette.accent}"/>
-      <text x="50" y="42" font-size="22" font-weight="700" fill="${palette.text}">${escXml(project.name)}</text>
+      <text x="50" y="42" font-size="${titleFontSize}" font-weight="700" fill="${palette.text}">${escXml(titleText)}</text>
       ${starBadge}
       ${cornerSquares.join('\n      ')}
       <text x="28" y="96" font-size="17" fill="${palette.textSecondary}">${escXml(descLines[0] || '')}</text>
@@ -113,7 +124,7 @@ export async function renderProjectCard({ project, repoDetail, index, palette })
     </g>
   `;
 
-  const corpus = `${project.name} ${project.description} ${langName} ${(project.tags || []).join(' ')} ★ ${stars ?? ''}`;
+  const corpus = `${titleText} ${project.description} ${langName} ${(project.tags || []).join(' ')} ★ ${stars ?? ''}`;
 
   return wrapCardSvg({
     width,

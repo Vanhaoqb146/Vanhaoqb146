@@ -116,10 +116,67 @@ async function loadData(config) {
   }
 }
 
+function selectFeaturedProjects(config, data) {
+  if (!Array.isArray(data.publicRepos) || data.publicRepos.length === 0) {
+    return config.projects || [];
+  }
+
+  const excluded = new Set([
+    config.username,
+    ...(config.excludeRepos || [])
+  ].map((s) => String(s).toLowerCase()));
+  const pinnedSet = new Set(data.pinnedRepoNames || []);
+  const overrides = config.projectOverrides || {};
+
+  const eligible = data.publicRepos.filter(
+    (r) => r && !excluded.has(String(r.name).toLowerCase()) && !r.isArchived
+  );
+
+  const ranked = [...eligible].sort((a, b) => {
+    const aPin = pinnedSet.has(a.name) ? 1 : 0;
+    const bPin = pinnedSet.has(b.name) ? 1 : 0;
+    if (aPin !== bPin) return bPin - aPin;
+
+    const aHasContent = a.codeBytes > 0 || Boolean(a.description) || Boolean(overrides[a.name]?.description) ? 1 : 0;
+    const bHasContent = b.codeBytes > 0 || Boolean(b.description) || Boolean(overrides[b.name]?.description) ? 1 : 0;
+    if (aHasContent !== bHasContent) return bHasContent - aHasContent;
+
+    if ((b.stars || 0) !== (a.stars || 0)) return (b.stars || 0) - (a.stars || 0);
+
+    return String(b.pushedAt || '').localeCompare(String(a.pushedAt || ''));
+  });
+
+  return ranked.slice(0, 4).map((repo) => {
+    const ov = overrides[repo.name] || {};
+    const language = ov.language || repo.language || 'Code';
+    const languageColor = ov.languageColor || repo.languageColor || '#38BDF8';
+    const fallbackDesc = `Public ${language === 'Code' ? 'GitHub' : language} repository by @${config.username}.`;
+    const description = ov.description || repo.description || fallbackDesc;
+    const fallbackTags =
+      repo.topics?.length > 0
+        ? repo.topics.slice(0, 3)
+        : repo.topLanguages?.length > 0
+          ? repo.topLanguages.slice(0, 3)
+          : ['public', 'github'];
+    const tags = ov.tags?.length ? ov.tags : fallbackTags;
+
+    return {
+      name: repo.name,
+      url: repo.url,
+      description,
+      language,
+      languageColor,
+      tags
+    };
+  });
+}
+
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const data = await loadData(config);
   const avatarGrid = await buildAvatarGrid();
+  const featuredProjects = selectFeaturedProjects(config, data);
+  const effectiveConfig = { ...config, projects: featuredProjects };
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
@@ -128,24 +185,24 @@ async function main() {
   const hashes = {};
 
   for (const mode of modes) {
-    const palette = getPalette(config, mode);
+    const palette = getPalette(effectiveConfig, mode);
     const cardJobs = [
-      ['header', renderHeaderCard({ config, palette, avatarGrid })],
-      ['about', renderAboutCard({ config, palette })],
-      ['stack', renderStackCard({ config, palette })],
-      ['stats', renderStatsCard({ config, data, palette })],
-      ['languages', renderLanguagesCard({ config, data, palette })],
-      ['streak', renderStreakCard({ config, data, palette })],
-      ['projects-heading', renderProjectsHeadingCard({ config, palette })],
-      ['footer', renderFooterCard({ config, palette })]
+      ['header', renderHeaderCard({ config: effectiveConfig, palette, avatarGrid })],
+      ['about', renderAboutCard({ config: effectiveConfig, palette })],
+      ['stack', renderStackCard({ config: effectiveConfig, palette })],
+      ['stats', renderStatsCard({ config: effectiveConfig, data, palette })],
+      ['languages', renderLanguagesCard({ config: effectiveConfig, data, palette })],
+      ['streak', renderStreakCard({ config: effectiveConfig, data, palette })],
+      ['projects-heading', renderProjectsHeadingCard({ config: effectiveConfig, palette })],
+      ['footer', renderFooterCard({ config: effectiveConfig, palette })]
     ];
 
-    (config.projects || []).forEach((project, idx) => {
+    featuredProjects.forEach((project, idx) => {
       const repoDetail = data.repoDetails?.[project.name] || null;
       cardJobs.push([`project-${idx + 1}`, renderProjectCard({ project, repoDetail, index: idx, palette })]);
     });
 
-    (config.links || []).forEach((link, idx) => {
+    (effectiveConfig.links || []).forEach((link, idx) => {
       cardJobs.push([`link-${idx + 1}`, renderLinkCard({ link, index: idx, palette })]);
     });
 
@@ -161,11 +218,11 @@ async function main() {
   }
 
   await Promise.all(writes);
-  const readme = generateReadme(config, hashes);
+  const readme = generateReadme(effectiveConfig, hashes);
   await fs.writeFile(path.join(ROOT_DIR, 'README.md'), readme, 'utf8');
 
   console.log(
-    `Rendered ${writes.length} SVG cards (${data.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md`
+    `Rendered ${writes.length} SVG cards (${data.isSample ? 'sample data' : 'live GitHub data'}, projects: ${featuredProjects.map((p) => p.name).join(', ')}) and updated README.md`
   );
 }
 

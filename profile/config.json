@@ -38,7 +38,7 @@
       "date": "this week"
     },
     {
-      "message": "Shipped DiskTree Cleaner Pro v2.0.0 & UAV_SMART",
+      "message": "Shipped DiskTree Cleaner Pro v2.0.0 & Agent Studio 3D",
       "date": "2026"
     },
     {
@@ -64,6 +64,35 @@
     { "name": "Git", "slug": "git" },
     { "name": "Linux", "slug": "linux" }
   ],
+  "excludeRepos": ["Vanhaoqb146", "DuAn1"],
+  "projectOverrides": {
+    "DiskTreeCleaner": {
+      "description": "Phần mềm phân tích & dọn dẹp ổ đĩa thông minh chuẩn Windows Fluent UI.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["fluent-ui", "windows", "cleaner"]
+    },
+    "UAV_SMART": {
+      "description": "Hệ thống điều khiển, giám sát và phân tích dữ liệu UAV thông minh.",
+      "tags": ["uav", "typescript", "python"]
+    },
+    "Helmet_school": {
+      "description": "AI Camera nhận diện mũ bảo hiểm & giám sát nề nếp cổng trường thời gian thực.",
+      "tags": ["ai-camera", "yolo", "vision"]
+    },
+    "agents-studio-3d-codex-antigravity": {
+      "description": "Trạm điều phối AI 3D song song Antigravity × Codex chuyên biệt cho Windows.",
+      "tags": ["3d-studio", "ai-agents", "codex"]
+    },
+    "Vanhaoqb146.github.io": {
+      "description": "Website & bản triển khai thử nghiệm trên GitHub Pages.",
+      "tags": ["web", "javascript", "pages"]
+    },
+    "qc_demo_project": {
+      "description": "Dự án demo kiểm thử & thị giác máy tính bằng Python.",
+      "tags": ["python", "demo", "vision"]
+    }
+  },
   "projects": [
     {
       "name": "DiskTreeCleaner",
@@ -90,12 +119,12 @@
       "tags": ["ai-camera", "yolo", "vision"]
     },
     {
-      "name": "CanhBaoXeRaVaoXuong",
-      "url": "https://github.com/Vanhaoqb146/CanhBaoXeRaVaoXuong",
-      "description": "Hệ thống thị giác máy tính cảnh báo xe ra vào nhà xưởng tức thời.",
-      "language": "Python",
-      "languageColor": "#3572A5",
-      "tags": ["opencv", "automation", "realtime"]
+      "name": "agents-studio-3d-codex-antigravity",
+      "url": "https://github.com/Vanhaoqb146/agents-studio-3d-codex-antigravity",
+      "description": "Trạm điều phối AI 3D song song Antigravity × Codex chuyên biệt cho Windows.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["3d-studio", "ai-agents", "codex"]
     }
   ],
   "links": [
@@ -122,32 +151,6 @@
       "sublabel": "0327535164",
       "url": "https://zalo.me/0327535164",
       "slug": "zalo"
-    }
-  ],
-  "courses": [
-    {
-      "code": "01",
-      "title": "Vibe Coding Nền tảng",
-      "meta": "10 buổi 1-1 · 2–3 mini build + 1 app live",
-      "url": "https://lepcodeai.com/khoa-hoc?goi=nen-tang-10-buoi"
-    },
-    {
-      "code": "02",
-      "title": "AI Camera Thời gian thực",
-      "meta": "6–8 buổi · Vision + lọc báo giả + Zalo",
-      "url": "https://lepcodeai.com/khoa-hoc?goi=camera-ai"
-    },
-    {
-      "code": "03",
-      "title": "Mentor Vibe Coding 1-1",
-      "meta": "4–8 tuần · Đồ án, KHKT & tool nội bộ",
-      "url": "https://lepcodeai.com/khoa-hoc?goi=mentor-1-1"
-    },
-    {
-      "code": "04",
-      "title": "Đào tạo AI Doanh nghiệp",
-      "meta": "1–4 buổi In-house · Quy trình 30–60 ngày",
-      "url": "https://lepcodeai.com/khoa-hoc?goi=doanh-nghiep"
     }
   ]
 }

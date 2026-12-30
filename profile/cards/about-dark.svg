@@ -85,9 +85,9 @@
     
       <g class="commit-row" style="animation-delay:0.81s">
         <rect x="44" y="212" width="16" height="16" rx="3.5" fill="#0EA5E9" stroke="#0B111B" stroke-width="2"/>
-        <text x="76" y="225.5" font-size="16" font-weight="700" fill="#38BDF8">a131d33</text>
+        <text x="76" y="225.5" font-size="16" font-weight="700" fill="#38BDF8">38952ff</text>
         
-        <text x="164" y="225.5" font-size="16.5" fill="#F0F6FC">Shipped DiskTree Cleaner Pro v2.0.0 &amp; UAV_SMART</text>
+        <text x="164" y="225.5" font-size="16.5" fill="#F0F6FC">Shipped DiskTree Cleaner Pro v2.0.0 &amp; Agent Studio 3D</text>
         <text x="1246" y="225.5" text-anchor="end" font-size="15" fill="#8B9EB7">2026</text>
       </g>
     

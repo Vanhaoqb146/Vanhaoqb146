@@ -14,6 +14,14 @@ query($login: String!) {
     followers {
       totalCount
     }
+    pinnedItems(first: 6, types: REPOSITORY) {
+      nodes {
+        ... on Repository {
+          name
+          isPrivate
+        }
+      }
+    }
     contributionsCollection {
       totalCommitContributions
       restrictedContributionsCount
@@ -30,7 +38,7 @@ query($login: String!) {
         }
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: UPDATED_AT, direction: DESC }) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {
       totalCount
       nodes {
         name
@@ -38,9 +46,22 @@ query($login: String!) {
         url
         stargazerCount
         forkCount
+        pushedAt
+        isArchived
+        isPrivate
+        defaultBranchRef {
+          name
+        }
         primaryLanguage {
           name
           color
+        }
+        repositoryTopics(first: 5) {
+          nodes {
+            topic {
+              name
+            }
+          }
         }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
@@ -87,7 +108,6 @@ function computeStreaks(days) {
     }
   }
 
-  // Current streak: count backwards from latest day (allowing today to be 0 if yesterday > 0)
   let current = 0;
   let currentStart = null;
   let currentEnd = null;
@@ -139,12 +159,11 @@ function aggregateLanguages(repos) {
     top.push({ name: 'Other', color: '#64748B', bytes: otherBytes });
   }
 
-  // Largest-remainder rounding so percentages sum to exactly 100
   const raw = top.map((item) => {
     const exact = (item.bytes / totalBytes) * 100;
     return { ...item, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
   });
-  let remaining = 100 - raw.reduce((s, x) => s + x.floor, 0);
+  const remaining = 100 - raw.reduce((s, x) => s + x.floor, 0);
   const byRem = [...raw].sort((a, b) => b.rem - a.rem);
   for (let i = 0; i < remaining; i += 1) {
     byRem[i % byRem.length].floor += 1;
@@ -191,8 +210,11 @@ async function main() {
   }
 
   const contrib = user.contributionsCollection;
-  const repoNodes = user.repositories?.nodes || [];
+  const repoNodes = (user.repositories?.nodes || []).filter((r) => !r.isPrivate);
   const totalStars = repoNodes.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+  const pinnedRepoNames = (user.pinnedItems?.nodes || [])
+    .filter((r) => r && r.name && !r.isPrivate)
+    .map((r) => r.name);
 
   const days = [];
   for (const week of contrib.contributionCalendar.weeks || []) {
@@ -207,26 +229,46 @@ async function main() {
 
   const streaks = computeStreaks(days);
   const repoDetails = {};
+  const publicRepos = [];
+
   for (const r of repoNodes) {
-    repoDetails[r.name] = {
+    const langBytes = (r.languages?.edges || []).reduce((sum, e) => sum + (e.size || 0), 0);
+    const topics = (r.repositoryTopics?.nodes || []).map((n) => n.topic?.name).filter(Boolean);
+    const topLanguages = (r.languages?.edges || [])
+      .map((e) => e.node?.name?.toLowerCase())
+      .filter(Boolean);
+
+    const detail = {
+      name: r.name,
+      url: r.url,
       stars: r.stargazerCount || 0,
       forks: r.forkCount || 0,
+      pushedAt: r.pushedAt || null,
+      isArchived: Boolean(r.isArchived),
+      hasBranch: Boolean(r.defaultBranchRef?.name),
+      codeBytes: langBytes,
       language: r.primaryLanguage?.name || null,
       languageColor: r.primaryLanguage?.color || null,
-      description: r.description || null
+      description: r.description || null,
+      topics,
+      topLanguages
     };
+
+    repoDetails[r.name] = detail;
+    publicRepos.push(detail);
   }
 
   const payload = {
     isSample: false,
     fetchedAt: new Date().toISOString(),
     username,
+    pinnedRepoNames,
     stats: {
       commits: (contrib.totalCommitContributions || 0) + (contrib.restrictedContributionsCount || 0),
       prs: contrib.totalPullRequestContributions || 0,
       issues: contrib.totalIssueContributions || 0,
       stars: totalStars,
-      repos: user.repositories?.totalCount || repoNodes.length,
+      repos: publicRepos.length,
       followers: user.followers?.totalCount || 0
     },
     languages: aggregateLanguages(repoNodes),
@@ -237,12 +279,13 @@ async function main() {
       days,
       streaks
     },
+    publicRepos,
     repoDetails
   };
 
   await fs.mkdir(OUT_DIR, { recursive: true });
   await fs.writeFile(OUT_PATH, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`Saved GitHub metrics for ${username} to ${OUT_PATH}`);
+  console.log(`Saved GitHub metrics for ${username} (${publicRepos.length} public repos) to ${OUT_PATH}`);
 }
 
 main().catch((err) => {
