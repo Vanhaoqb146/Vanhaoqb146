@@ -7,22 +7,22 @@
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stack-dark.svg?v=57c2b517" width="100%" alt="Võ Văn Hào · Lép Code AI — Tech Stack" />
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=24217232" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
-  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/languages-dark.svg?v=035e67f1" width="49%" alt="Võ Văn Hào · Lép Code AI — Top Languages" />
+  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=67af71e0" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
+  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/languages-dark.svg?v=9a4ffac5" width="49%" alt="Võ Văn Hào · Lép Code AI — Top Languages" />
 </p>
 
-<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=94835eae" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
+<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=c39aa518" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
 
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/projects-heading-dark.svg?v=8bbe4a05" width="100%" alt="Dự án tiêu biểu" />
 
 <p align="center">
-  <a href="https://github.com/Vanhaoqb146/DiskTreeCleaner"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-1-dark.svg?v=8a190839" width="49%" alt="Dự án DiskTreeCleaner" /></a>
-  <a href="https://github.com/Vanhaoqb146/UAV_SMART"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-2-dark.svg?v=e363db18" width="49%" alt="Dự án UAV_SMART" /></a>
+  <a href="https://github.com/Vanhaoqb146/DiskTreeCleaner"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-1-dark.svg?v=8d4bbecc" width="49%" alt="Dự án DiskTreeCleaner" /></a>
+  <a href="https://github.com/Vanhaoqb146/UAV_SMART"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-2-dark.svg?v=1db86b3c" width="49%" alt="Dự án UAV_SMART" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Vanhaoqb146/Helmet_school"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-3-dark.svg?v=2bfbc5d2" width="49%" alt="Dự án Helmet_school" /></a>
-  <a href="https://github.com/Vanhaoqb146/agents-studio-3d-codex-antigravity"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=2b36adcb" width="49%" alt="Dự án agents-studio-3d-codex-antigravity" /></a>
+  <a href="https://github.com/Vanhaoqb146/Helmet_school"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-3-dark.svg?v=07c9581c" width="49%" alt="Dự án Helmet_school" /></a>
+  <a href="https://github.com/Vanhaoqb146/eyepause"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=668b2bc0" width="49%" alt="Dự án eyepause" /></a>
 </p>
 
 <p align="center">

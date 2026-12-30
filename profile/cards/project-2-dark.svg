@@ -50,7 +50,10 @@
     <g class="pj-body">
       <rect x="28" y="28" width="14" height="14" rx="3" fill="#38BDF8"/>
       <text x="50" y="42" font-size="22" font-weight="700" fill="#F0F6FC">UAV_SMART</text>
-      
+      <g transform="translate(454, 24)">
+           <rect x="0" y="0" width="76" height="28" rx="6" fill="#101927" stroke="#1E2D42" stroke-width="1"/>
+           <text x="38" y="19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#38BDF8">★ 1</text>
+         </g>
       <rect class="pj-sq" style="animation-delay:0.29s" x="544" y="22" width="14" height="14" rx="2.5" fill="#0C3859"/>
       <rect class="pj-sq" style="animation-delay:0.37s" x="563" y="22" width="14" height="14" rx="2.5" fill="#0369A1"/>
       <rect class="pj-sq" style="animation-delay:0.45s" x="582" y="22" width="14" height="14" rx="2.5" fill="#0EA5E9"/>
@@ -60,7 +63,7 @@
       <text x="28" y="96" font-size="17" fill="#8B9EB7">Hệ thống điều khiển, giám sát và phân tích</text>
       <text x="28" y="122" font-size="17" fill="#8B9EB7">dữ liệu UAV thông minh.</text>
       <line x1="28" y1="162" x2="602" y2="162" stroke="#1E2D42" stroke-width="1"/>
-      <circle cx="493" cy="203" r="6.5" fill="#3178C6"/>
+      <circle cx="493" cy="203" r="6.5" fill="#3178c6"/>
       <text x="602" y="208" text-anchor="end" font-size="15.5" font-weight="700" fill="#F0F6FC">TypeScript</text>
       
       <g transform="translate(28, 188)">
