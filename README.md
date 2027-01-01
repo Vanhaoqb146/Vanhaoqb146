@@ -7,11 +7,11 @@
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stack-dark.svg?v=57c2b517" width="100%" alt="Võ Văn Hào · Lép Code AI — Tech Stack" />
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=40d8d84b" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
+  <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/stats-dark.svg?v=df4672b2" width="49%" alt="Võ Văn Hào · Lép Code AI — GitHub Stats" />
   <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/languages-dark.svg?v=d9a440d4" width="49%" alt="Võ Văn Hào · Lép Code AI — Top Languages" />
 </p>
 
-<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=e7f6c678" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
+<img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/streak-dark.svg?v=5b733c2e" width="100%" alt="Võ Văn Hào · Lép Code AI — Contribution Streak" />
 
 <img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/projects-heading-dark.svg?v=8bbe4a05" width="100%" alt="Dự án tiêu biểu" />
 
@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/Vanhaoqb146/Helmet_school"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-3-dark.svg?v=07c9581c" width="49%" alt="Dự án Helmet_school" /></a>
-  <a href="https://github.com/Vanhaoqb146/eyepause"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=600a5d52" width="49%" alt="Dự án eyepause" /></a>
+  <a href="https://github.com/Vanhaoqb146/agents-studio-3d-codex-antigravity"><img src="https://raw.githubusercontent.com/Vanhaoqb146/Vanhaoqb146/main/profile/cards/project-4-dark.svg?v=e9d6b94c" width="49%" alt="Dự án agents-studio-3d-codex-antigravity" /></a>
 </p>
 
 <p align="center">
